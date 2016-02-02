@@ -85,6 +85,6 @@ however, this will run them in sequence. Using [GNU Parallel](http://www.gnu.org
 
     parallel --nice 10 ./qc ::: qc_cmpi_8_dn qc_cmpi_8_ai qc_cmpi_8_pi qc_cmpi_8_pd qc_cmpi_8_di qc_cmpi_8_ix qc_cmpi_8_aw qc_cmpi_8_al qc_cmpi_16_dn qc_cmpi_16_ai qc_cmpi_16_pi qc_cmpi_16_pd qc_cmpi_16_di qc_cmpi_16_ix qc_cmpi_16_aw qc_cmpi_16_al qc_cmpi_32_dn qc_cmpi_32_ai qc_cmpi_32_pi qc_cmpi_32_pd qc_cmpi_32_di qc_cmpi_32_ix qc_cmpi_32_aw qc_cmpi_32_al
 
-Which will run 8 tests at a time (--nice lowers the prio, or your machine will be maxed out). Please note that if you make changes to the source code, and then run parallel, you will cause 8 simultaneous compilations, which will freak out rustc! Also note that if you edit the source code during a run, the next test started will compile and run the new version.
+Which will run several tests at a time (eight on my quadcore Macbook) (btw --nice lowers the prio, or your machine will be maxed out). Please note that if you make changes to the source code, and then run parallel, you will cause 8 simultaneous compilations, which will freak out rustc! Also note that if you edit the source code during a run, the next test started will compile and run the new version.
 
 When all QC-tests pass, you are done! Thanks for contributing!
