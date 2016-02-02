@@ -75,9 +75,9 @@ Please run the tests using ./qc _op-prefix_, something like;
 
     ./qc qc_cmp_8 qc_cmp_16 qc_cmp_32
 
-This will first run cargo test executing 12 tests for cmp_8, then run a separate instance of cargo test for cmp_16, and then one for cmp_32. This will take several minutes (possibly this ca be sped up, for one, we generate the entire handler table for each individual opcode, and then run hundreds of tests against each opcode, and remember that a MASK_OUT_X_Y instruction is really 64 opcodes, which are all tested separately)
+This will first run cargo test executing 12 tests for cmp_8, then run a separate instance of cargo test for cmp_16, and then one for cmp_32. This will take several minutes (possibly this can be sped up. For one, we generate the entire handler table for each individual test, and then run hundreds of tests against each opcode, and remember that a MASK_OUT_X_Y instruction is really 64 opcodes, which are all tested separately)
 
-As the tests use semaphores to serialize access to Musashi, if one test fails, it panics when holding the semaphore which all other threads are waiting for (as cargo tests are multithreaded), and this poisons the semaphore, causing all other tests to fail, therefore you might want to run the tests separately, by listing them one by one;
+As the tests use semaphores to serialize access to Musashi, if one test fails, it panics when holding the semaphore which all other threads are waiting for (as cargo tests are multithreaded), and this poisons the semaphore, causing all other tests to fail (before actually being run). Therefore you might want to run the tests separately, by listing them one by one;
 
     ./qc qc_cmpi_8_dn qc_cmpi_8_ai qc_cmpi_8_pi qc_cmpi_8_pd qc_cmpi_8_di qc_cmpi_8_ix qc_cmpi_8_aw qc_cmpi_8_al qc_cmpi_16_dn qc_cmpi_16_ai qc_cmpi_16_pi qc_cmpi_16_pd qc_cmpi_16_di qc_cmpi_16_ix qc_cmpi_16_aw qc_cmpi_16_al qc_cmpi_32_dn qc_cmpi_32_ai qc_cmpi_32_pi qc_cmpi_32_pd qc_cmpi_32_di qc_cmpi_32_ix qc_cmpi_32_aw qc_cmpi_32_al
 
@@ -87,4 +87,4 @@ however, this will run them in sequence. Using [GNU Parallel](http://www.gnu.org
 
 Which will run 8 tests at a time (--nice lowers the prio, or your machine will be maxed out). Please note that if you make changes to the source code, and then run parallel, you will cause 8 simultaneous compilations, which will freak out rustc! Also note that if you edit the source code during a run, the next test started will compile and run the new version.
 
-When all tests pass, you are done! Thanks for contributing!
+When all QC-tests pass, you are done! Thanks for contributing!
