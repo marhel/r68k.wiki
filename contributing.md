@@ -17,7 +17,7 @@ In this case, we might use the following parts;
 
 If this is the first instruction in a "family", you will need to add the constant OP_CMP (alongside OP_ADD, OP_AND etc), by looking at the bitmask for the instruction in the [M68000 Programmer's Reference Manual](https://www.nxp.com/files/archives/doc/ref_manual/M68000PRM.pdf).
 
-Also, please add a test (to handlers.rs) for at least one of your constants, where the literal value is taken from the [Musashi handler table](musashi-ops.txt) where the entry for cmp_32_di looks like;
+Also, please add a test (to handlers.rs) for at least one of your constants, where the literal value is taken from the [Musashi handler table](https://github.com/marhel/r68k/blob/master/musashi-ops.txt) where the entry for cmp_32_di looks like;
 
 	op_cmp_32_di           , MASK_XY, 0xb0a8, { 18,  18,   7}},
 
@@ -60,7 +60,7 @@ Add op_entry! linking the opcode constants, with your specific implementation, a
 
 	op_entry!(MASK_OUT_X_Y, OP_CMP_32_DI,   cmp_32_di),
 
-Where the mask-value should match the corresponding entry from the [Musashi handler table](musashi-ops.txt) (note the mask-constants have somewhat different names in the Rust code). In this case MASK_OUT_X_Y means the opcode itself specifies two registers X and Y, each of which can have the value 0-7, which means this op-entry really implements 64 different opcodes for the cmp_32_di instruction. MASK_OUT_X or MASK_OUT_Y specifies just one register (8 opcodes), and MASK_EXACT specifies a single opcode.
+Where the mask-value should match the corresponding entry from the [Musashi handler table](https://github.com/marhel/r68k/blob/master/musashi-ops.txt) (note the mask-constants have somewhat different names in the Rust code). In this case MASK_OUT_X_Y means the opcode itself specifies two registers X and Y, each of which can have the value 0-7, which means this op-entry really implements 64 different opcodes for the cmp_32_di instruction. MASK_OUT_X or MASK_OUT_Y specifies just one register (8 opcodes), and MASK_EXACT specifies a single opcode.
 
 # Add QuickCheck tests for your instruction
 Locate the other qc-tests in src/musashi.rs, and add tests for your instruction. These can mostly be copied from the corresponding op_entry (but note that the order of op-constant and mask are reversed, this could be simplified)
